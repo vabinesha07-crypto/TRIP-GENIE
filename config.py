@@ -1,10 +1,13 @@
 import os
-from dotenv import load_dotenv
 
-load_dotenv()
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
 
 class Config:
-    SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "change-this-development-secret")
-    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    DATABASE_PATH = os.getenv("DATABASE_PATH", "instance/tripgenie.db")
+    SECRET_KEY = "tripgenie-secret-key"
+
+    DATABASE_PATH = os.path.join(
+        BASE_DIR,
+        "database",
+        "tripgenie.db"
+    )
